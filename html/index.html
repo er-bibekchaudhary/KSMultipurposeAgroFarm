@@ -4,7 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Khushi Savitri Bahudeshya Krishi Farm | Kanchanrup, Saptari</title>
-  <meta name="description" content="Official website of Khushi Savitri Bahudeshya Krishi Farm (खुशी सावित्री बहुउद्देश्य कृषि फार्म), located in Kanchanrup Municipality - 5, Baramjhiya / Bakal, Saptari, Nepal." />
+  <meta name="description" content="Khushi Savitri Bahudeshya Krishi Farm is a registered agricultural farm in Kanchanrup, Saptari, Nepal, specializing in fish farming, vegetable cultivation, livestock, and dairy production." />
+  <link rel="canonical" href="https://ksmultipurposeagrofarm.com.np/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="geo.region" content="NP-MA" />
+  <meta name="geo.placename" content="Kanchanrup, Saptari, Nepal" />
+  <meta name="geo.position" content="26.641769;86.924478" />
+  <meta name="ICBM" content="26.641769, 86.924478" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_NP" />
+  <meta property="og:site_name" content="Khushi Savitri Bahudeshya Krishi Farm" />
+  <meta property="og:title" content="Khushi Savitri Bahudeshya Krishi Farm | Kanchanrup, Saptari" />
+  <meta property="og:description" content="Fish farming, crop and vegetable cultivation, and livestock and dairy farming in Kanchanrup, Saptari, Nepal." />
+  <meta property="og:url" content="https://ksmultipurposeagrofarm.com.np/" />
+  <meta property="og:image" content="https://ksmultipurposeagrofarm.com.np/image/Banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Khushi Savitri Bahudeshya Krishi Farm | Kanchanrup, Saptari" />
+  <meta name="twitter:description" content="Fish farming, crop and vegetable cultivation, and livestock and dairy farming in Kanchanrup, Saptari, Nepal." />
+  <meta name="twitter:image" content="https://ksmultipurposeagrofarm.com.np/image/Banner.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AgriculturalBusiness",
+    "name": "Khushi Savitri Bahudeshya Krishi Farm",
+    "alternateName": "खुशी सावित्री बहुउद्देश्य कृषि फार्म",
+    "description": "Registered multipurpose agricultural farm specializing in fish farming, crop and vegetable cultivation, livestock, and dairy production.",
+    "url": "https://ksmultipurposeagrofarm.com.np/",
+    "telephone": "031-560544",
+    "image": "https://ksmultipurposeagrofarm.com.np/image/Banner.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Kanchanrup Municipality - 5,  Bakal",
+      "addressLocality": "Saptari",
+      "addressRegion": "Madhesh Province",
+      "addressCountry": "NP"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 26.641769,
+      "longitude": 86.924478
+    },
+    "hasMap": "https://maps.app.goo.gl/yqWFWnFp3sE8Fzr37",
+    "areaServed": "Saptari",
+    "sameAs": [
+      "https://maps.app.goo.gl/yqWFWnFp3sE8Fzr37"
+    ]
+  }
+  </script>
   <style>
     :root {
       --primary: #1b5e20;
@@ -47,7 +96,7 @@
     .nav-container {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.25rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -57,19 +106,19 @@
 
     .brand {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      flex: 0 1 560px;
+      min-width: 0;
     }
 
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.3px;
-    }
-
-    .brand-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .brand-banner {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 1024 / 211;
+      height: auto;
+      object-fit: contain;
+      object-position: left center;
     }
 
     nav ul {
@@ -225,6 +274,7 @@
       margin-bottom: 0.8rem;
     }
 
+    .card h2,
     .card h3 {
       color: var(--primary-dark);
       margin-bottom: 0.6rem;
@@ -282,9 +332,31 @@
     /* Contact Section */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      align-items: start;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .contact-map,
+    .contact-details,
+    .contact-form {
+      height: 100%;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .contact-details {
+      padding: 1.5rem;
+    }
+
+    .contact-map iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      border: 0;
     }
 
     .contact-item {
@@ -298,10 +370,7 @@
     }
 
     .contact-form {
-      background: var(--white);
-      border: 1px solid var(--border);
-      padding: 2rem;
-      border-radius: 10px;
+      padding: 1.5rem;
     }
 
     .form-group {
@@ -344,7 +413,37 @@
       margin-bottom: 0.4rem;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-map iframe {
+        min-height: 320px;
+      }
+      .nav-container {
+        justify-content: center;
+        padding: 0.25rem 1rem;
+      }
+      .brand {
+        flex-basis: 100%;
+        justify-content: center;
+      }
+      .brand-banner {
+        width: min(100%, 390px);
+        height: auto;
+        aspect-ratio: 1024 / 211;
+        object-position: center;
+      }
+      nav {
+        width: 100%;
+      }
+      nav ul {
+        justify-content: center;
+        gap: 0.8rem 1.1rem;
+      }
+      nav a {
+        font-size: 0.82rem;
+      }
       .hero h1 {
         font-size: 1.85rem;
       }
@@ -366,8 +465,7 @@
   <header>
     <div class="nav-container">
       <div class="brand">
-        <span class="brand-title">KHUSHI SAVITRI BAHUDESHYA KRISHI FARM</span>
-        <span class="brand-sub">खुशी सावित्री बहुउद्देश्य कृषि फार्म • Saptari, Nepal</span>
+        <img class="brand-banner" src="../image/Banner.jpg" alt="Khushi Savitri Bahudeshya Krishi Farm" />
       </div>
       <nav>
         <ul>
@@ -402,14 +500,22 @@
       <div class="section-header">
         <h2>About Our Farm</h2>
         <p>
-          Established in Kanchanrup Municipality - 5, Baramjhiya / Bakal, Saptari, Khushi Savitri Bahudeshya Krishi Farm operates under the proprietorship of Savitri Devi Chaudhary to support integrated farming and local food production.
+          Established in Kanchanrup Municipality - 5, Bakal, Saptari, Khushi Savitri Bahudeshya Krishi Farm supports integrated farming and local food production under management of Khushi Lal Chaudhary.
         </p>
       </div>
 
       <div id="activities" class="grid-3">
         <div class="card">
+          <div class="card-icon">🐟</div>
+          <h2>Fish Farming</h2>
+          <p>
+            Responsible pond-based fish farming providing fresh, locally raised fish through sustainable aquaculture practices.
+          </p>
+        </div>
+
+        <div class="card">
           <div class="card-icon">🌾</div>
-          <h3>Crop & Vegetable Cultivation</h3>
+          <h2>Crop & Vegetable Cultivation</h2>
           <p>
             Seasonal and off-seasonal cultivation of fresh vegetables, grains, and cash crops adapted to the fertile plains of Saptari.
           </p>
@@ -417,17 +523,9 @@
 
         <div class="card">
           <div class="card-icon">🐄</div>
-          <h3>Livestock & Dairy Farming</h3>
+          <h2>Livestock & Dairy Farming</h2>
           <p>
             Integrated animal husbandry and livestock management providing quality dairy and farm-fresh products to the local community.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🌱</div>
-          <h3>Sustainable Agro Practices</h3>
-          <p>
-            Combining traditional farming knowledge with modern, eco-friendly agricultural methods to improve soil health and productivity.
           </p>
         </div>
       </div>
@@ -495,23 +593,36 @@
       </div>
 
       <div class="contact-grid">
-        <div>
+        <div class="contact-details">
           <div class="contact-item">
             <strong>Farm Location</strong>
             <span>Kanchanrup Municipality - 5, Baramjhiya / Bakal<br />Saptari, Madhesh Province, Nepal</span>
           </div>
           <div class="contact-item">
-            <strong>Proprietor</strong>
-            <span>Savitri Devi Chaudhary</span>
+            <strong>Manager</strong>
+            <span>Khushi Lal Chaudhary</span>
+          </div>
+          <div class="contact-item">
+            <strong>Mobile</strong>
+            <span><a href="tel:9851064024" style="color: inherit; text-decoration: none;">9851064024</a></span>
           </div>
           <div class="contact-item">
             <strong>Telephone</strong>
             <span><a href="tel:031560544" style="color: inherit; text-decoration: none;">031-560544</a></span>
           </div>
-          <div class="contact-item">
-            <strong>Registration &amp; PAN</strong>
-            <span>Reg. No.: 11239/2080/081 | PAN: 620709925</span>
-          </div>
+        </div>
+
+        <div class="contact-map">
+          <iframe
+            title="Map location of Khushi Savitri Bahudeshya Krishi Farm"
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d17608.160165200006!2d86.924478!3d26.641769!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ef1d4231640ecd%3A0x45b01a2b7f621052!2sKhushi%20Savitri%20bahuudeshiya%20Krishi%20Farm!5e1!3m2!1sen!2sus!4v1797306992254!5m2!1sen!2sus"
+            width="600"
+            height="450"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
         </div>
 
         <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for contacting Khushi Savitri Bahudeshya Krishi Farm. Please call 031-560544 for immediate assistance.');">
