@@ -152,6 +152,41 @@
       color: var(--primary);
     }
 
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown > a::after {
+      content: " v";
+      font-size: 0.8em;
+    }
+
+    .nav-dropdown .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 20;
+      display: none;
+      min-width: 220px;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      gap: 0.15rem;
+    }
+
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown:focus-within .dropdown-menu {
+      display: grid;
+    }
+
+    .nav-dropdown .dropdown-menu a {
+      display: block;
+      padding: 0.45rem 0.6rem;
+      white-space: nowrap;
+    }
+
     /* Hero Section */
     .hero {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
@@ -488,7 +523,17 @@
       <nav>
         <ul>
           <li><a href="#about">About Us</a></li>
-          <li><a href="#activities">Farm Activities</a></li>
+          <li class="nav-dropdown">
+            <a href="#activities">Activities</a>
+            <ul class="dropdown-menu">
+              <li><a href="./activities.html">All Activities</a></li>
+              <li><a href="./activities.html?activityID=fish-farming">Fish Farming</a></li>
+              <li><a href="./activities.html?activityID=crop-cultivation">Crop &amp; Vegetable Cultivation</a></li>
+              <li><a href="./activities.html?activityID=goat-farming">Goat Farming</a></li>
+              <li><a href="./activities.html?activityID=poultry-farming">Chicken Farming</a></li>
+              <li><a href="./activities.html?activityID=dairy-production">Dairy Production</a></li>
+            </ul>
+          </li>
           <li><a href="#registration">Official Profile</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
