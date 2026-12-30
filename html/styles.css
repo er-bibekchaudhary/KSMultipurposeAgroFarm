@@ -191,6 +191,30 @@ tr:last-child th, tr:last-child td { border-bottom: none; }
 }
 .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
 
+.admin-section { padding: 3rem 1.5rem; }
+.admin-container { max-width: 960px; margin: 0 auto; }
+.admin-login { max-width: 520px; margin: 0 auto; padding: 2rem; }
+.admin-login h2, .admin-toolbar h2 { color: var(--primary-dark); margin-bottom: 0.5rem; }
+.admin-intro, .admin-toolbar p { color: var(--text-muted); margin-bottom: 1.25rem; }
+.admin-dashboard[hidden], .admin-login[hidden] { display: none; }
+.admin-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.admin-service-list { display: grid; gap: 1.5rem; }
+.admin-service-form { display: grid; gap: 1rem; }
+.admin-service-form h3 { color: var(--primary-dark); }
+.admin-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.admin-fields .form-group { margin-bottom: 0; }
+.admin-fields textarea { min-height: 110px; resize: vertical; }
+.admin-checkbox { display: flex; align-items: center; gap: 0.6rem; }
+.admin-checkbox input { width: auto; }
+.admin-checkbox label { font-weight: 600; }
+.admin-status { margin: 0 0 1rem; color: var(--text-muted); }
+.admin-status.is-error { color: #b42318; }
+.admin-status.is-success { color: var(--primary); }
+.admin-status.is-pending { color: var(--text-muted); }
+.btn:disabled { cursor: wait; opacity: 0.65; transform: none; }
+.btn-outline-dark { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+.btn-outline-dark:hover { background: var(--bg-light); }
+
 footer {
   background-color: var(--primary-dark);
   color: #dcedc8;
@@ -213,6 +237,11 @@ footer p { margin-bottom: 0.4rem; }
   .hero h1 { font-size: 1.85rem; }
   th, td { display: block; width: 100%; padding: 0.75rem 1.2rem; }
   th { padding-bottom: 0.2rem; border-bottom: none; }
+}
+
+@media (max-width: 600px) {
+  .admin-fields { grid-template-columns: 1fr; }
+  .admin-toolbar { align-items: flex-start; flex-direction: column; }
 }
 
 html[lang="ne"] .l-en, html[lang="en"] .l-ne, html[lang="ne"] .ne-dup { display: none; }

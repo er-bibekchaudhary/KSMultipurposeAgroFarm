@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-en="Activity Admin | Khushi Savitri Krishi Farm">गतिविधि व्यवस्थापन | खुशी सावित्री कृषि फार्म</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link href="./image/icon.png" rel="icon" type="image/png"/>
+  <link href="./styles.css" rel="stylesheet"/>
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="./index.html" aria-label="Home">
+        <img alt="Khushi Savitri Bahudeshya Krishi Farm" class="brand-banner" src="./image/Banner1.png"/>
+      </a>
+      <nav>
+        <ul>
+          <li><button class="lang-btn" type="button">English</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero page-hero">
+      <div class="hero-content">
+        <h1><span class="l-ne">गतिविधि व्यवस्थापन</span><span class="l-en">Activity Admin</span></h1>
+        <p><span class="l-ne">फार्मका गतिविधिहरू व्यवस्थापन गर्नुहोस्।</span><span class="l-en">Manage the activities displayed on the farm website.</span></p>
+      </div>
+    </section>
+    <section class="admin-section">
+      <div class="admin-container">
+        <form id="admin-login" class="card admin-login">
+          <h2><span class="l-ne">प्रशासक लगइन</span><span class="l-en">Admin Login</span></h2>
+          <p class="admin-intro"><span class="l-ne">व्यवस्थापन जारी राख्न आफ्नो प्रशासक पासवर्ड प्रविष्ट गर्नुहोस्।</span><span class="l-en">Enter your admin password to manage activities.</span></p>
+          <div class="form-group">
+            <label for="admin-password"><span class="l-ne">पासवर्ड</span><span class="l-en">Password</span></label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required/>
+          </div>
+          <p id="login-status" class="admin-status" role="status" aria-live="polite" hidden></p>
+          <button class="btn btn-primary" type="submit"><span class="l-ne">लगइन गर्नुहोस्</span><span class="l-en">Sign In</span></button>
+        </form>
+
+        <section id="admin-dashboard" class="admin-dashboard" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h2><span class="l-ne">फार्मका गतिविधिहरू</span><span class="l-en">Farm Activities</span></h2>
+              <p><span class="l-ne">परिवर्तनहरू सार्वजनिक गतिविधि पृष्ठमा देखिनेछन्।</span><span class="l-en">Changes will appear on the public activities page.</span></p>
+            </div>
+            <button id="admin-logout" class="btn btn-outline-dark" type="button"><span class="l-ne">लगआउट</span><span class="l-en">Log Out</span></button>
+          </div>
+          <p id="activity-list-status" class="admin-status" role="status" aria-live="polite" hidden></p>
+          <div id="admin-service-list" class="admin-service-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>खुशी सावित्री बहुउद्देश्य कृषि फार्म</strong></p>
+    <p>कञ्चनरूप नगरपालिका-५, बकल, सप्तरी • फोन: 031-560544</p>
+    <p>मोबाइल: <a href="tel:9851064024" style="color:inherit;text-decoration:none;">9851064024</a></p>
+  </footer>
+  <script src="./admin.js"></script>
+</body>
+</html>
