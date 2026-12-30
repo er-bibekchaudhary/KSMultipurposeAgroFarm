@@ -216,10 +216,13 @@
     openEditor('create');
   });
 
-  document.getElementById('cancel-editor').addEventListener('click', function () {
+  function closeEditor() {
     editorDialog.close();
     editor.reset();
-  });
+  }
+
+  document.getElementById('close-editor').addEventListener('click', closeEditor);
+  document.getElementById('cancel-editor').addEventListener('click', closeEditor);
 
   editor.addEventListener('submit', async function (event) {
     event.preventDefault();
