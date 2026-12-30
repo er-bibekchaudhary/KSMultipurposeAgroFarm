@@ -199,8 +199,9 @@ tr:last-child th, tr:last-child td { border-bottom: none; }
 .admin-dashboard[hidden], .admin-login[hidden] { display: none; }
 .admin-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
 .admin-toolbar-actions, .admin-editor-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-.admin-editor { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
-.admin-editor[hidden] { display: none; }
+.admin-editor-dialog { width: min(760px, calc(100% - 2rem)); max-height: 90vh; padding: 0; border: 0; border-radius: 10px; background: transparent; }
+.admin-editor-dialog::backdrop { background: rgba(16, 32, 20, 0.65); }
+.admin-editor { display: grid; gap: 1rem; max-height: 90vh; margin: 0; overflow-y: auto; }
 .admin-editor h3 { color: var(--primary-dark); }
 .admin-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .admin-fields .form-group { margin-bottom: 0; }

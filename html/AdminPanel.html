@@ -54,40 +54,42 @@
             </div>
           </div>
           <p id="activity-list-status" class="admin-status" role="status" aria-live="polite" hidden></p>
-          <form id="service-editor" class="card admin-editor" hidden>
-            <h3 id="editor-heading"></h3>
-            <div class="admin-fields">
-              <div class="form-group">
-                <label for="service-name"><span class="l-ne">नाम (अंग्रेजी)</span><span class="l-en">Name (English)</span></label>
-                <input id="service-name" name="Name" maxlength="200" type="text" required/>
+          <dialog id="service-editor-dialog" class="admin-editor-dialog" aria-labelledby="editor-heading">
+            <form id="service-editor" class="card admin-editor">
+              <h3 id="editor-heading"></h3>
+              <div class="admin-fields">
+                <div class="form-group">
+                  <label for="service-name"><span class="l-ne">नाम (अंग्रेजी)</span><span class="l-en">Name (English)</span></label>
+                  <input id="service-name" name="Name" maxlength="200" type="text" required/>
+                </div>
+                <div class="form-group">
+                  <label for="service-name-np"><span class="l-ne">नाम (नेपाली)</span><span class="l-en">Name (Nepali)</span></label>
+                  <input id="service-name-np" name="Name_np" maxlength="200" type="text"/>
+                </div>
+                <div class="form-group">
+                  <label for="service-description"><span class="l-ne">विवरण (अंग्रेजी)</span><span class="l-en">Description (English)</span></label>
+                  <textarea id="service-description" name="Description" maxlength="10000" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="service-description-np"><span class="l-ne">विवरण (नेपाली)</span><span class="l-en">Description (Nepali)</span></label>
+                  <textarea id="service-description-np" name="Description_np" maxlength="10000" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="service-icon"><span class="l-ne">आइकन</span><span class="l-en">Icon</span></label>
+                  <input id="service-icon" name="Icon" maxlength="100" type="text"/>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="service-name-np"><span class="l-ne">नाम (नेपाली)</span><span class="l-en">Name (Nepali)</span></label>
-                <input id="service-name-np" name="Name_np" maxlength="200" type="text"/>
+              <label class="admin-checkbox" for="service-active">
+                <input id="service-active" name="Active" type="checkbox" checked/>
+                <span class="l-ne">सक्रिय</span><span class="l-en">Active</span>
+              </label>
+              <p id="editor-status" class="admin-status" role="status" aria-live="polite" hidden></p>
+              <div class="admin-editor-actions">
+                <button class="btn btn-primary" type="submit"><span class="l-ne">सुरक्षित गर्नुहोस्</span><span class="l-en">Save</span></button>
+                <button id="cancel-editor" class="btn btn-outline-dark" type="button"><span class="l-ne">रद्द गर्नुहोस्</span><span class="l-en">Cancel</span></button>
               </div>
-              <div class="form-group">
-                <label for="service-description"><span class="l-ne">विवरण (अंग्रेजी)</span><span class="l-en">Description (English)</span></label>
-                <textarea id="service-description" name="Description" maxlength="10000" rows="4"></textarea>
-              </div>
-              <div class="form-group">
-                <label for="service-description-np"><span class="l-ne">विवरण (नेपाली)</span><span class="l-en">Description (Nepali)</span></label>
-                <textarea id="service-description-np" name="Description_np" maxlength="10000" rows="4"></textarea>
-              </div>
-              <div class="form-group">
-                <label for="service-icon"><span class="l-ne">आइकन</span><span class="l-en">Icon</span></label>
-                <input id="service-icon" name="Icon" maxlength="100" type="text"/>
-              </div>
-            </div>
-            <label class="admin-checkbox" for="service-active">
-              <input id="service-active" name="Active" type="checkbox" checked/>
-              <span class="l-ne">सक्रिय</span><span class="l-en">Active</span>
-            </label>
-            <p id="editor-status" class="admin-status" role="status" aria-live="polite" hidden></p>
-            <div class="admin-editor-actions">
-              <button class="btn btn-primary" type="submit"><span class="l-ne">सुरक्षित गर्नुहोस्</span><span class="l-en">Save</span></button>
-              <button id="cancel-editor" class="btn btn-outline-dark" type="button"><span class="l-ne">रद्द गर्नुहोस्</span><span class="l-en">Cancel</span></button>
-            </div>
-          </form>
+            </form>
+          </dialog>
           <div class="admin-table-wrap">
             <table class="admin-table">
               <thead>

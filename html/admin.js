@@ -5,6 +5,7 @@
   var addButton = document.getElementById('add-service');
   var list = document.getElementById('admin-service-list');
   var listStatus = document.getElementById('activity-list-status');
+  var editorDialog = document.getElementById('service-editor-dialog');
   var editor = document.getElementById('service-editor');
   var editorHeading = document.getElementById('editor-heading');
   var editorStatus = document.getElementById('editor-status');
@@ -53,15 +54,18 @@
       editor.elements.namedItem('Description_np').value = service.Description_np || '';
       editor.elements.namedItem('Icon').value = service.Icon || '';
       editor.elements.namedItem('Active').checked = service.Active === true || service.Active === 1;
-      appendLocalized(editorHeading, 'गतिविधि सम्पादन गर्नुहोस्', 'Edit Activity');
+      appendLocalized(
+        editorHeading,
+        service.Name_np || service.Name || 'गतिविधि',
+        service.Name || service.Name_np || 'Activity'
+      );
     } else {
       delete editor.dataset.rowid;
       editor.elements.namedItem('Active').checked = true;
-      appendLocalized(editorHeading, 'नयाँ गतिविधि थप्नुहोस्', 'Add Activity');
+      appendLocalized(editorHeading, 'नयाँ गतिविधि', 'New Activity');
     }
     editorStatus.hidden = true;
-    editor.hidden = false;
-    editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    editorDialog.showModal();
   }
 
   function createTableCell(ne, en, className) {
@@ -132,6 +136,9 @@
   }
 
   function handleUnauthorized() {
+    if (editorDialog.open) {
+      editorDialog.close();
+    }
     showLogin();
     setStatus(loginStatus, 'सत्र सकियो। पुनः लगइन गर्नुहोस्।', 'Your session expired. Please sign in again.', 'is-error');
   }
@@ -210,7 +217,7 @@
   });
 
   document.getElementById('cancel-editor').addEventListener('click', function () {
-    editor.hidden = true;
+    editorDialog.close();
     editor.reset();
   });
 
@@ -247,7 +254,7 @@
       if (!response.ok) {
         throw new Error('Save request failed with status ' + response.status);
       }
-      editor.hidden = true;
+      editorDialog.close();
       editor.reset();
       if (await loadServices()) {
         setStatus(
