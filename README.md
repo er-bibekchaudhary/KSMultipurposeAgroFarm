@@ -1,7 +1,8 @@
 # KSMultipurposeAgroFarm
 Farm site
 
-## Cloudflare Pages activities
+## Cloudflare Worker activities
 
-Use the repository root as the Cloudflare Pages project root and `html` as the build output directory. The repository-level `functions/api/services.js` serves `/api/services`.
-Add a D1 binding named `DB` for database `db_ks_farm` (`a6d76170-7cb3-4c83-8ad4-e768569e0b7c`). The `Activity1.html` page fetches active rows from the `services` table through this endpoint.
+`wrangler.jsonc` configures the ES module Worker to serve static files from `html` and binds D1 as `DB`. The Worker in `src/index.js` serves active rows from the `services` table at `/api/services`; `html/Activity1.html` displays them.
+
+Deploy from the repository root with `npx wrangler deploy`.
