@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-en="Activities | Khushi Savitri Krishi Farm">गतिविधिहरू | खुशी सावित्री कृषि फार्म</title>
+  <link href="./image/icon.png" rel="icon" type="image/png"/>
+  <link href="./styles.css" rel="stylesheet"/>
+  <meta name="description" content="खुशी सावित्री बहुउद्देश्य कृषि फार्मका सक्रिय गतिविधिहरू र सेवाहरू हेर्नुहोस्।"/>
+  <meta name="keywords" content="farm services Kanchanrup, agricultural activities Saptari, fish farming, livestock, crop farming"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://khushisavitrikrishifarm.com.np/Activity1.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="ne_NP"/>
+  <meta property="og:site_name" content="Khushi Savitri Bahudeshya Krishi Farm"/>
+  <meta property="og:title" content="गतिविधिहरू | खुशी सावित्री कृषि फार्म"/>
+  <meta property="og:description" content="खुशी सावित्री बहुउद्देश्य कृषि फार्मका सक्रिय गतिविधिहरू र सेवाहरू हेर्नुहोस्।"/>
+  <meta property="og:url" content="https://khushisavitrikrishifarm.com.np/Activity1.html"/>
+  <meta property="og:image" content="https://khushisavitrikrishifarm.com.np/image/Banner.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="गतिविधिहरू | खुशी सावित्री कृषि फार्म"/>
+  <meta name="twitter:description" content="खुशी सावित्री बहुउद्देश्य कृषि फार्मका सक्रिय गतिविधिहरू र सेवाहरू हेर्नुहोस्।"/>
+  <meta name="twitter:image" content="https://khushisavitrikrishifarm.com.np/image/Banner.jpg"/>
+  <script src="lang.js"></script>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="./index.html">
+        <img alt="Khushi Savitri Bahudeshya Krishi Farm" class="brand-banner" src="./image/Banner1.png"/>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="./index.html#about"><span class="l-ne">हाम्रो बारेमा</span><span class="l-en">About Us</span></a></li>
+          <li><a class="active" href="./Activity1.html"><span class="l-ne">फर्मका गतिविधि</span><span class="l-en">Farm Activities</span></a></li>
+          <li><a href="./gallery.html"><span class="l-ne">ग्यालरी</span><span class="l-en">Gallery</span></a></li>
+          <li><a href="./registration.html"><span class="l-ne">आधिकारिक विवरण</span><span class="l-en">Official Profile</span></a></li>
+          <li><a href="./contact.html"><span class="l-ne">सम्पर्क</span><span class="l-en">Contact</span></a></li>
+          <li><button class="lang-btn" type="button">English</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero page-hero">
+      <div class="hero-content">
+        <h1><span class="l-ne">फार्मका गतिविधिहरू</span><span class="l-en">Farm Activities</span></h1>
+        <p><span class="l-ne">हाम्रो डेटाबेसमा दर्ता भएका सक्रिय कृषि सेवाहरू।</span><span class="l-en">Active farm services listed in our database.</span></p>
+        <div class="hero-buttons">
+          <a class="btn btn-outline" href="./activities.html"><span class="l-ne">गतिविधि परिचय हेर्नुहोस्</span><span class="l-en">View Activity Overview</span></a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div id="activity-list" class="grid-3" aria-busy="true" aria-live="polite">
+          <p id="activity-status" class="activity-status" role="status">
+            <span class="l-ne">गतिविधिहरू लोड हुँदैछन्...</span>
+            <span class="l-en">Loading activities...</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>खुशी सावित्री बहुउद्देश्य कृषि फार्म</strong></p>
+    <p>कञ्चनरूप नगरपालिका-५, बकल, सप्तरी • फोन: 031-560544</p>
+    <p>मोबाइल: <a href="tel:9851064024" style="color:inherit;text-decoration:none;">9851064024</a></p>
+  </footer>
+  <script>
+    (function () {
+      var list = document.getElementById('activity-list');
+      var status = document.getElementById('activity-status');
+
+      function showStatus(ne, en) {
+        status.replaceChildren();
+        var nepali = document.createElement('span');
+        nepali.className = 'l-ne';
+        nepali.textContent = ne;
+        var english = document.createElement('span');
+        english.className = 'l-en';
+        english.textContent = en;
+        status.append(nepali, english);
+        status.hidden = false;
+      }
+
+      function createTextSpan(languageClass, value) {
+        var span = document.createElement('span');
+        span.className = languageClass;
+        span.textContent = value || '';
+        return span;
+      }
+
+      function createServiceCard(service) {
+        var card = document.createElement('article');
+        card.className = 'card';
+
+        var icon = document.createElement('div');
+        icon.className = 'card-icon';
+        icon.textContent = service.Icon || '';
+        card.appendChild(icon);
+
+        var heading = document.createElement('h2');
+        heading.append(
+          createTextSpan('l-ne', service.Name_np || service.Name),
+          createTextSpan('l-en', service.Name || service.Name_np)
+        );
+        card.appendChild(heading);
+
+        var description = document.createElement('p');
+        description.append(
+          createTextSpan('l-ne', service.Description_np || service.Description),
+          createTextSpan('l-en', service.Description || service.Description_np)
+        );
+        card.appendChild(description);
+
+        return card;
+      }
+
+      fetch('./api/services')
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Activity request failed with status ' + response.status);
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.services)) {
+            throw new Error('Activity response did not contain a services list.');
+          }
+
+          list.setAttribute('aria-busy', 'false');
+          if (data.services.length === 0) {
+            showStatus('हाल कुनै सक्रिय गतिविधि उपलब्ध छैन।', 'No active activities are available.');
+            return;
+          }
+
+          var cards = document.createDocumentFragment();
+          data.services.forEach(function (service) {
+            cards.appendChild(createServiceCard(service));
+          });
+          status.hidden = true;
+          list.replaceChildren(status, cards);
+        })
+        .catch(function (error) {
+          console.error('Unable to display farm activities.', error);
+          list.setAttribute('aria-busy', 'false');
+          showStatus('गतिविधिहरू लोड गर्न सकिएन। कृपया पछि पुनः प्रयास गर्नुहोस्।', 'Could not load activities. Please try again later.');
+        });
+    })();
+  </script>
+</body>
+</html>

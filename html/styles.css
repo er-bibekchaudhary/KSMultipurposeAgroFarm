@@ -117,6 +117,7 @@ section { padding: 4.5rem 1.5rem; }
 .section-header p { color: var(--text-muted); }
 
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; }
+.activity-status { grid-column: 1 / -1; text-align: center; color: var(--text-muted); }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
 .gallery-item {
   overflow: hidden;
