@@ -321,9 +321,7 @@
       if (!response.ok) {
         throw new Error('Logout failed with status ' + response.status);
       }
-      list.replaceChildren();
-      showLogin();
-      setStatus(loginStatus, 'तपाईं लगआउट हुनुभयो।', 'You are signed out.', 'is-success');
+      window.location.href = './index.html';
     } catch (error) {
       console.error('Admin sign-out failed.', error);
       setStatus(listStatus, 'लगआउट गर्न सकिएन।', 'Could not sign out.', 'is-error');
