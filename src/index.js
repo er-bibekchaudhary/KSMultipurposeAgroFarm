@@ -1,14 +1,14 @@
 const activeServicesQuery = `
-  SELECT "Serviceid", "Name", "Description", "Description_np", "Icon", "Name_np"
+  SELECT rowid AS "rowid", "Serviceid", "Name", "Description", "Description_np", "Icon", "Name_np"
   FROM "services"
   WHERE "Active" = 1
-  ORDER BY "Serviceid"
+  ORDER BY rowid
 `;
 
 const allServicesQuery = `
-  SELECT "Serviceid", "Name", "Description", "Active", "Description_np", "Icon", "Name_np"
+  SELECT rowid AS "rowid", "Name", "Description", "Active", "Description_np", "Icon", "Name_np"
   FROM "services"
-  ORDER BY "Serviceid"
+  ORDER BY rowid
 `;
 
 const sessionCookieName = "__Host-ksfarm_admin";
@@ -192,11 +192,11 @@ async function handleAdminServices(request, env) {
     }
   }
 
-  if (request.method !== "PUT") {
+  if (request.method !== "POST" && request.method !== "PUT" && request.method !== "DELETE") {
     return jsonResponse(
       { error: "Method not allowed." },
       405,
-      { Allow: "GET, PUT" }
+      { Allow: "GET, POST, PUT, DELETE" }
     );
   }
   if (!sameOriginRequest(request)) {
@@ -210,31 +210,79 @@ async function handleAdminServices(request, env) {
     return jsonResponse({ error: "Invalid JSON body." }, 400);
   }
 
-  if (
-    !service
-    || !Number.isSafeInteger(service.Serviceid)
-    || service.Serviceid < 1
-    || typeof service.Name !== "string"
-    || service.Name.length > 200
-    || typeof service.Name_np !== "string"
-    || service.Name_np.length > 200
-    || typeof service.Description !== "string"
-    || service.Description.length > 10000
-    || typeof service.Description_np !== "string"
-    || service.Description_np.length > 10000
-    || typeof service.Icon !== "string"
-    || service.Icon.length > 100
-    || typeof service.Active !== "boolean"
-  ) {
-    return jsonResponse({ error: "Invalid service data." }, 400);
-  }
-
   try {
-    const match = await env.DB
-      .prepare('SELECT COUNT(*) AS "matches" FROM "services" WHERE "Serviceid" = ?')
-      .bind(service.Serviceid)
-      .first();
-    const matchCount = match ? Number(match.matches) : 0;
+    if (request.method === "DELETE") {
+      if (
+        !service
+        || !Number.isSafeInteger(service.rowid)
+        || service.rowid < 1
+      ) {
+        return jsonResponse({ error: "Invalid activity ID." }, 400);
+      }
+
+      const matchCount = await getServiceMatchCount(env, service.rowid);
+      if (matchCount === 0) {
+        return jsonResponse({ error: "Activity not found." }, 404);
+      }
+      if (matchCount !== 1) {
+        return jsonResponse({ error: "Activity ID must identify exactly one row." }, 409);
+      }
+
+      const result = await env.DB
+        .prepare('DELETE FROM "services" WHERE rowid = ?')
+        .bind(service.rowid)
+        .run();
+      if (!result.success || result.meta.changes !== 1) {
+        throw new Error("D1 did not delete exactly one activity.");
+      }
+      return jsonResponse({ deleted: true }, 200);
+    }
+
+    if (
+      !service
+      || Array.isArray(service)
+      || typeof service.Name !== "string"
+      || service.Name.length > 200
+      || typeof service.Name_np !== "string"
+      || service.Name_np.length > 200
+      || typeof service.Description !== "string"
+      || service.Description.length > 10000
+      || typeof service.Description_np !== "string"
+      || service.Description_np.length > 10000
+      || typeof service.Icon !== "string"
+      || service.Icon.length > 100
+      || typeof service.Active !== "boolean"
+      || (!service.Name.trim() && !service.Name_np.trim())
+      || (request.method === "PUT" && (
+        !Number.isSafeInteger(service.rowid) || service.rowid < 1
+      ))
+    ) {
+      return jsonResponse({ error: "Invalid service data." }, 400);
+    }
+
+    if (request.method === "POST") {
+      const result = await env.DB
+        .prepare(`
+          INSERT INTO "services"
+            ("Name", "Description", "Active", "Description_np", "Icon", "Name_np")
+          VALUES (?, ?, ?, ?, ?, ?)
+        `)
+        .bind(
+          service.Name,
+          service.Description,
+          service.Active ? 1 : 0,
+          service.Description_np,
+          service.Icon,
+          service.Name_np
+        )
+        .run();
+      if (!result.success || result.meta.changes !== 1) {
+        throw new Error("D1 did not create exactly one activity.");
+      }
+      return jsonResponse({ created: true }, 201);
+    }
+
+    const matchCount = await getServiceMatchCount(env, service.rowid);
     if (matchCount === 0) {
       return jsonResponse({ error: "Activity not found." }, 404);
     }
@@ -247,7 +295,7 @@ async function handleAdminServices(request, env) {
         UPDATE "services"
         SET "Name" = ?, "Description" = ?, "Active" = ?,
             "Description_np" = ?, "Icon" = ?, "Name_np" = ?
-        WHERE "Serviceid" = ?
+        WHERE rowid = ?
       `)
       .bind(
         service.Name,
@@ -256,7 +304,7 @@ async function handleAdminServices(request, env) {
         service.Description_np,
         service.Icon,
         service.Name_np,
-        service.Serviceid
+        service.rowid
       )
       .run();
 
@@ -265,9 +313,17 @@ async function handleAdminServices(request, env) {
     }
     return jsonResponse({ updated: true }, 200);
   } catch (error) {
-    console.error("Failed to update a farm service.", error);
-    return jsonResponse({ error: "Unable to update this activity." }, 500);
+    console.error("Failed to modify a farm service.", error);
+    return jsonResponse({ error: "Unable to modify this activity." }, 500);
   }
+}
+
+async function getServiceMatchCount(env, rowid) {
+  const match = await env.DB
+    .prepare('SELECT COUNT(*) AS "matches" FROM "services" WHERE rowid = ?')
+    .bind(rowid)
+    .first();
+  return match ? Number(match.matches) : 0;
 }
 
 async function handleAdminApi(request, env, pathname) {
@@ -300,11 +356,11 @@ async function handleAdminApi(request, env, pathname) {
   }
 
   if (pathname === "/api/admin/services") {
-    if (request.method !== "GET" && request.method !== "PUT") {
+    if (!["GET", "POST", "PUT", "DELETE"].includes(request.method)) {
       return jsonResponse(
         { error: "Method not allowed." },
         405,
-        { Allow: "GET, PUT" }
+        { Allow: "GET, POST, PUT, DELETE" }
       );
     }
     return handleAdminServices(request, env);

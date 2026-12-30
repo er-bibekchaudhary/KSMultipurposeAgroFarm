@@ -2,8 +2,12 @@
   var loginForm = document.getElementById('admin-login');
   var loginStatus = document.getElementById('login-status');
   var dashboard = document.getElementById('admin-dashboard');
+  var addButton = document.getElementById('add-service');
   var list = document.getElementById('admin-service-list');
   var listStatus = document.getElementById('activity-list-status');
+  var editor = document.getElementById('service-editor');
+  var editorHeading = document.getElementById('editor-heading');
+  var editorStatus = document.getElementById('editor-status');
 
   function setStatus(element, ne, en, type) {
     var nepali = document.createElement('span');
@@ -17,16 +21,6 @@
     element.hidden = false;
   }
 
-  function showLogin() {
-    loginForm.hidden = false;
-    dashboard.hidden = true;
-  }
-
-  function showDashboard() {
-    loginForm.hidden = true;
-    dashboard.hidden = false;
-  }
-
   function appendLocalized(parent, ne, en) {
     var nepali = document.createElement('span');
     nepali.className = 'l-ne';
@@ -37,118 +31,109 @@
     parent.append(nepali, english);
   }
 
-  function appendField(form, name, labelNe, labelEn, value, multiline) {
-    var group = document.createElement('div');
-    group.className = 'form-group';
-    var id = 'service-' + form.dataset.serviceId + '-' + name;
-    var label = document.createElement('label');
-    label.htmlFor = id;
-    appendLocalized(label, labelNe, labelEn);
-
-    var input = document.createElement(multiline ? 'textarea' : 'input');
-    input.id = id;
-    input.name = name;
-    input.value = value || '';
-    if (!multiline) {
-      input.type = 'text';
-      input.maxLength = name.indexOf('Description') === 0 ? 10000 : 200;
-    } else {
-      input.rows = 4;
-      input.maxLength = 10000;
-    }
-    group.append(label, input);
-    form.querySelector('.admin-fields').appendChild(group);
+  function showLogin() {
+    loginForm.hidden = false;
+    dashboard.hidden = true;
   }
 
-  function createServiceForm(service) {
-    var form = document.createElement('form');
-    form.className = 'card admin-service-form';
-    form.dataset.serviceId = String(service.Serviceid);
+  function showDashboard() {
+    loginForm.hidden = true;
+    dashboard.hidden = false;
+  }
 
-    var heading = document.createElement('h3');
-    appendLocalized(
-      heading,
-      'गतिविधि #' + service.Serviceid,
-      'Activity #' + service.Serviceid
+  function openEditor(mode, service) {
+    editor.reset();
+    editor.dataset.mode = mode;
+    editorHeading.replaceChildren();
+    if (service) {
+      editor.dataset.rowid = String(service.rowid);
+      editor.elements.namedItem('Name').value = service.Name || '';
+      editor.elements.namedItem('Name_np').value = service.Name_np || '';
+      editor.elements.namedItem('Description').value = service.Description || '';
+      editor.elements.namedItem('Description_np').value = service.Description_np || '';
+      editor.elements.namedItem('Icon').value = service.Icon || '';
+      editor.elements.namedItem('Active').checked = service.Active === true || service.Active === 1;
+      appendLocalized(editorHeading, 'गतिविधि सम्पादन गर्नुहोस्', 'Edit Activity');
+    } else {
+      delete editor.dataset.rowid;
+      editor.elements.namedItem('Active').checked = true;
+      appendLocalized(editorHeading, 'नयाँ गतिविधि थप्नुहोस्', 'Add Activity');
+    }
+    editorStatus.hidden = true;
+    editor.hidden = false;
+    editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function createTableCell(ne, en, className) {
+    var cell = document.createElement('td');
+    if (className) {
+      cell.className = className;
+    }
+    appendLocalized(cell, ne, en);
+    return cell;
+  }
+
+  function createServiceRow(service) {
+    var row = document.createElement('tr');
+    row.dataset.rowid = String(service.rowid);
+
+    var iconCell = document.createElement('td');
+    var icon = document.createElement('span');
+    icon.className = 'admin-table-icon';
+    icon.textContent = service.Icon || '';
+    iconCell.appendChild(icon);
+    row.appendChild(iconCell);
+
+    var nameCell = document.createElement('td');
+    var name = document.createElement('div');
+    name.className = 'admin-service-name';
+    var nepaliName = document.createElement('span');
+    nepaliName.className = 'l-ne';
+    nepaliName.textContent = service.Name_np || service.Name || '';
+    var englishName = document.createElement('span');
+    englishName.className = 'l-en';
+    englishName.textContent = service.Name || service.Name_np || '';
+    name.append(nepaliName, englishName);
+    nameCell.appendChild(name);
+    row.appendChild(nameCell);
+
+    var active = service.Active === true || service.Active === 1;
+    var activeCell = createTableCell(
+      active ? 'सक्रिय' : 'निष्क्रिय',
+      active ? 'Active' : 'Inactive',
+      'admin-active-status' + (active ? ' is-active' : '')
     );
-    form.appendChild(heading);
+    row.appendChild(activeCell);
 
-    var fields = document.createElement('div');
-    fields.className = 'admin-fields';
-    form.appendChild(fields);
-    appendField(form, 'Name', 'नाम (अंग्रेजी)', 'Name (English)', service.Name, false);
-    appendField(form, 'Name_np', 'नाम (नेपाली)', 'Name (Nepali)', service.Name_np, false);
-    appendField(form, 'Description', 'विवरण (अंग्रेजी)', 'Description (English)', service.Description, true);
-    appendField(form, 'Description_np', 'विवरण (नेपाली)', 'Description (Nepali)', service.Description_np, true);
-    appendField(form, 'Icon', 'आइकन', 'Icon', service.Icon, false);
+    var actionsCell = document.createElement('td');
+    var actions = document.createElement('div');
+    actions.className = 'admin-row-actions';
 
-    var activeGroup = document.createElement('div');
-    activeGroup.className = 'admin-checkbox';
-    var activeLabel = document.createElement('label');
-    activeLabel.htmlFor = 'service-' + service.Serviceid + '-Active';
-    appendLocalized(activeLabel, 'सक्रिय', 'Active');
-    var activeInput = document.createElement('input');
-    activeInput.id = activeLabel.htmlFor;
-    activeInput.name = 'Active';
-    activeInput.type = 'checkbox';
-    activeInput.checked = service.Active === true || service.Active === 1;
-    activeGroup.append(activeInput, activeLabel);
-    form.appendChild(activeGroup);
-
-    var message = document.createElement('p');
-    message.className = 'admin-status admin-form-status';
-    message.setAttribute('role', 'status');
-    message.setAttribute('aria-live', 'polite');
-    message.hidden = true;
-    form.appendChild(message);
-
-    var save = document.createElement('button');
-    save.className = 'btn btn-primary';
-    save.type = 'submit';
-    appendLocalized(save, 'परिवर्तन सुरक्षित गर्नुहोस्', 'Save Changes');
-    form.appendChild(save);
-
-    form.addEventListener('submit', async function (event) {
-      event.preventDefault();
-      save.disabled = true;
-      setStatus(message, 'सुरक्षित गर्दै...', 'Saving...', 'is-pending');
-
-      var data = new FormData(form);
-      var payload = {
-        Serviceid: Number(form.dataset.serviceId),
-        Name: data.get('Name'),
-        Name_np: data.get('Name_np'),
-        Description: data.get('Description'),
-        Description_np: data.get('Description_np'),
-        Icon: data.get('Icon'),
-        Active: activeInput.checked
-      };
-
-      try {
-        var response = await fetch('/api/admin/services', {
-          method: 'PUT',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (response.status === 401) {
-          showLogin();
-          setStatus(loginStatus, 'सत्र सकियो। पुनः लगइन गर्नुहोस्।', 'Your session expired. Please sign in again.', 'is-error');
-          return;
-        }
-        if (!response.ok) {
-          throw new Error('Update request failed with status ' + response.status);
-        }
-        setStatus(message, 'परिवर्तन सुरक्षित भयो।', 'Changes saved.', 'is-success');
-      } catch (error) {
-        console.error('Could not update farm activity.', error);
-        setStatus(message, 'परिवर्तन सुरक्षित गर्न सकिएन।', 'Could not save changes.', 'is-error');
-      } finally {
-        save.disabled = false;
-      }
+    var editButton = document.createElement('button');
+    editButton.className = 'btn btn-outline-dark';
+    editButton.type = 'button';
+    appendLocalized(editButton, 'सम्पादन', 'Edit');
+    editButton.addEventListener('click', function () {
+      openEditor('edit', service);
     });
 
-    return form;
+    var deleteButton = document.createElement('button');
+    deleteButton.className = 'btn btn-danger';
+    deleteButton.type = 'button';
+    appendLocalized(deleteButton, 'मेटाउनुहोस्', 'Delete');
+    deleteButton.addEventListener('click', function () {
+      deleteService(service.rowid);
+    });
+
+    actions.append(editButton, deleteButton);
+    actionsCell.appendChild(actions);
+    row.appendChild(actionsCell);
+    return row;
+  }
+
+  function handleUnauthorized() {
+    showLogin();
+    setStatus(loginStatus, 'सत्र सकियो। पुनः लगइन गर्नुहोस्।', 'Your session expired. Please sign in again.', 'is-error');
   }
 
   async function loadServices() {
@@ -160,32 +145,125 @@
         cache: 'no-store'
       });
       if (response.status === 401) {
-        showLogin();
-        setStatus(loginStatus, 'सत्र सकियो। पुनः लगइन गर्नुहोस्।', 'Your session expired. Please sign in again.', 'is-error');
-        return;
+        handleUnauthorized();
+        return false;
       }
       if (!response.ok) {
         throw new Error('Activity request failed with status ' + response.status);
       }
+
       var data = await response.json();
       if (!data || !Array.isArray(data.services)) {
         throw new Error('Activity response did not contain a services list.');
       }
+
       listStatus.hidden = true;
+
       if (data.services.length === 0) {
         setStatus(listStatus, 'कुनै गतिविधि भेटिएन।', 'No activities were found.', '');
-        return;
+        return true;
       }
-      var forms = document.createDocumentFragment();
+
+      var rows = document.createDocumentFragment();
       data.services.forEach(function (service) {
-        forms.appendChild(createServiceForm(service));
+        rows.appendChild(createServiceRow(service));
       });
-      list.replaceChildren(forms);
+      list.replaceChildren(rows);
+      return true;
     } catch (error) {
       console.error('Could not load activities for the admin panel.', error);
       setStatus(listStatus, 'गतिविधिहरू लोड गर्न सकिएन।', 'Could not load activities.', 'is-error');
+      return false;
     }
   }
+
+  async function deleteService(rowid) {
+    if (!window.confirm(window.L('यो गतिविधि मेटाउन निश्चित हुनुहुन्छ?', 'Delete this activity?'))) {
+      return;
+    }
+
+    try {
+      var response = await fetch('/api/admin/services', {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rowid: rowid })
+      });
+      if (response.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      if (!response.ok) {
+        throw new Error('Delete request failed with status ' + response.status);
+      }
+      if (await loadServices()) {
+        setStatus(listStatus, 'गतिविधि मेटाइयो।', 'Activity deleted.', 'is-success');
+      }
+    } catch (error) {
+      console.error('Could not delete farm activity.', error);
+      setStatus(listStatus, 'गतिविधि मेटाउन सकिएन।', 'Could not delete activity.', 'is-error');
+    }
+  }
+
+  addButton.addEventListener('click', function () {
+    openEditor('create');
+  });
+
+  document.getElementById('cancel-editor').addEventListener('click', function () {
+    editor.hidden = true;
+    editor.reset();
+  });
+
+  editor.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var saveButton = editor.querySelector('button[type="submit"]');
+    var data = new FormData(editor);
+    var payload = {
+      Name: data.get('Name'),
+      Name_np: data.get('Name_np'),
+      Description: data.get('Description'),
+      Description_np: data.get('Description_np'),
+      Icon: data.get('Icon'),
+      Active: editor.elements.namedItem('Active').checked
+    };
+    var mode = editor.dataset.mode;
+    if (mode === 'edit') {
+      payload.rowid = Number(editor.dataset.rowid);
+    }
+
+    saveButton.disabled = true;
+    setStatus(editorStatus, 'सुरक्षित गर्दै...', 'Saving...', 'is-pending');
+    try {
+      var response = await fetch('/api/admin/services', {
+        method: mode === 'edit' ? 'PUT' : 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (response.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      if (!response.ok) {
+        throw new Error('Save request failed with status ' + response.status);
+      }
+      editor.hidden = true;
+      editor.reset();
+      if (await loadServices()) {
+        setStatus(
+          listStatus,
+          mode === 'edit' ? 'परिवर्तन सुरक्षित भयो।' : 'नयाँ गतिविधि थपियो।',
+          mode === 'edit' ? 'Changes saved.' : 'Activity added.',
+          'is-success'
+        );
+      }
+    } catch (error) {
+      console.error('Could not save farm activity.', error);
+      setStatus(editorStatus, 'परिवर्तन सुरक्षित गर्न सकिएन।', 'Could not save activity.', 'is-error');
+    } finally {
+      saveButton.disabled = false;
+    }
+  });
 
   loginForm.addEventListener('submit', async function (event) {
     event.preventDefault();
